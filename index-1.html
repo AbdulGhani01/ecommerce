@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMart – Best Deals Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <style>
+        /* ── Swiper button overrides ── */
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 36px !important;
+            height: 36px !important;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            color: #028FCD !important;
+        }
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 14px !important;
+            font-weight: 700;
+        }
+        /* ── Scrollable category nav on mobile ── */
+        .cat-scroll::-webkit-scrollbar { display: none; }
+        .cat-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+<main>
+
+    <!-- ═══════════════ TOP BAR ═══════════════ -->
+    <section class="bg-[#F5F5F5] hidden sm:block">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-4 sm:px-6 py-2 text-xs text-[#C2C2C2]">
+            <p>Welcome to worldwide MegaMart</p>
+            <div class="flex flex-wrap gap-3 sm:gap-4">
+                <span><i class="fa-solid fa-location-dot text-[#028FCD] mr-1"></i>Deliver to 423651</span>
+                <span><i class="fa-solid fa-truck text-[#028FCD] mr-1"></i>Track your order</span>
+                <span><i class="fa-regular fa-circle-xmark text-[#028FCD] mr-1"></i>All offers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+
+            <!-- Row 1: Logo + Search + Actions -->
+            <div class="flex items-center gap-3 sm:gap-4">
+
+                <!-- Hamburger (mobile) -->
+                <button class="sm:hidden text-[#028FCD] text-xl flex-shrink-0" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-1.5 flex-shrink-0">
+                    <i class="fa-solid fa-bag-shopping text-[#028FCD] text-xl hidden sm:block"></i>
+                    <h1 class="text-lg sm:text-xl font-bold text-[#028FCD]">MegaMart</h1>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="flex-1 flex items-center bg-[#F3F9FB] rounded-full px-4 py-2 border border-transparent focus-within:border-[#028FCD] transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-[#028FCD] text-sm flex-shrink-0"></i>
+                    <input
+                        type="text"
+                        placeholder="Search groceries, electronics & more..."
+                        class="flex-1 bg-transparent text-sm ml-2 focus:outline-none placeholder-gray-400 min-w-0"
+                    />
+                </div>
+
+                <!-- Nav Actions -->
+                <div class="hidden sm:flex items-center gap-4 text-sm flex-shrink-0">
+                    <a href="#" class="flex items-center gap-1.5 hover:text-[#028FCD] transition-colors">
+                        <i class="fa-solid fa-user text-[#028FCD]"></i>
+                        <span class="hidden md:inline">Sign In</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-1.5 hover:text-[#028FCD] transition-colors">
+                        <i class="fa-solid fa-cart-arrow-down text-[#028FCD]"></i>
+                        <span class="hidden md:inline">Cart</span>
+                        <span class="bg-[#028FCD] text-white text-xs rounded-full px-1.5 py-0.5 leading-none">3</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Cart -->
+                <a href="#" class="sm:hidden text-[#028FCD] text-xl flex-shrink-0 relative">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    <span class="absolute -top-1 -right-1 bg-[#028FCD] text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center">3</span>
+                </a>
+            </div>
+
+            <!-- Row 2: Category Nav -->
+            <nav class="mt-3 -mx-4 sm:mx-0">
+                <div class="cat-scroll flex gap-2 overflow-x-auto px-4 sm:px-0 pb-1 border-t border-[#EDEDED] pt-3 text-sm">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#028FCD] text-white rounded-full font-medium">
+                        Groceries <i class="fa-solid fa-angle-down text-xs"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Premium Fruits <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Home & Kitchen <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Fashion <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Electronics <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Beauty <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Home Improvement <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                    <a href="#" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 bg-[#F3F9FB] text-gray-700 rounded-full hover:bg-[#028FCD] hover:text-white transition-colors">
+                        Sports & Toys <i class="fa-solid fa-angle-down text-xs text-[#028FCD]"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════════ CONTENT WRAPPER ═══════════════ -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- ── Banner Swiper ── -->
+        <section class="mt-5 sm:mt-6">
+            <div class="relative">
+                <div class="swiper mySwiper rounded-xl overflow-hidden">
+                    <div class="swiper-wrapper">
+
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="bg-[#212844] rounded-xl p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between text-white gap-4 min-h-[160px] sm:min-h-[200px]">
+                                <div class="sm:ps-6 text-center sm:text-left">
+                                    <p class="text-base sm:text-2xl pb-2 sm:pb-4 text-gray-300">Best Deal Online on smart watches</p>
+                                    <h2 class="text-2xl sm:text-5xl font-bold">SMART WEARABLE.</h2>
+                                    <p class="text-lg sm:text-2xl mt-2 text-yellow-300 font-semibold">UP TO 80% OFF</p>
+                                    <a href="#" class="mt-4 inline-block bg-[#028FCD] hover:bg-[#0270a0] text-white text-sm px-5 py-2 rounded-full transition-colors">Shop Now</a>
+                                </div>
+                                <img src="images/banner.png" alt="Smart Watch" class="w-32 sm:w-56 md:w-64 rounded-lg object-contain flex-shrink-0">
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 placeholder -->
+                        <div class="swiper-slide">
+                            <div class="bg-[#1a3a2a] rounded-xl p-6 sm:p-10 flex items-center justify-center text-white min-h-[160px] sm:min-h-[200px]">
+                                <p class="text-xl font-semibold">Great Deals on Electronics – Coming Soon</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 placeholder -->
+                        <div class="swiper-slide">
+                            <div class="bg-[#3a1a2a] rounded-xl p-6 sm:p-10 flex items-center justify-center text-white min-h-[160px] sm:min-h-[200px]">
+                                <p class="text-xl font-semibold">Fashion Week Sale – Coming Soon</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Smartphones Section ── -->
+        <section class="mt-10 sm:mt-12">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="font-semibold text-base sm:text-lg">
+                    Grab the best deal on
+                    <span class="text-[#028FCD]">Smartphones</span>
+                </h2>
+                <a href="#" class="text-[#028FCD] text-sm hover:underline">View All</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+
+                <!-- Product Card Component (×5) -->
+                <!-- Card 1 -->
+                <div class="bg-[#F5F5F5] border border-[#EDEDED] hover:border-[#008ECC] rounded-2xl hover:shadow-md transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-[#008ECC] text-white text-xs text-center px-2 py-1 rounded-bl-2xl rounded-tr-2xl leading-tight z-10">
+                        <div>56%</div><div>OFF</div>
+                    </div>
+                    <div class="p-3 pt-6 flex items-center justify-center bg-[#F5F5F5] rounded-t-2xl">
+                        <img src="images/m33.png" alt="Galaxy S22 Ultra" class="w-full max-h-36 object-contain">
+                    </div>
+                    <div class="bg-white p-3 rounded-b-2xl">
+                        <h3 class="text-sm font-medium text-gray-700 truncate">Galaxy S22 Ultra</h3>
+                        <p class="font-bold text-gray-900 mt-1">₹32,999</p>
+                        <span class="text-green-600 text-xs">Save ₹12,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-[#F5F5F5] border border-[#EDEDED] hover:border-[#008ECC] rounded-2xl hover:shadow-md transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-[#008ECC] text-white text-xs text-center px-2 py-1 rounded-bl-2xl rounded-tr-2xl leading-tight z-10">
+                        <div>56%</div><div>OFF</div>
+                    </div>
+                    <div class="p-3 pt-6 flex items-center justify-center bg-[#F5F5F5] rounded-t-2xl">
+                        <img src="images/image m13.png" alt="Galaxy M13" class="w-full max-h-36 object-contain">
+                    </div>
+                    <div class="bg-white p-3 rounded-b-2xl">
+                        <h3 class="text-sm font-medium text-gray-700 truncate">Galaxy M13</h3>
+                        <p class="font-bold text-gray-900 mt-1">₹10,499</p>
+                        <span class="text-green-600 text-xs">Save ₹4,500</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-[#F5F5F5] border border-[#EDEDED] hover:border-[#008ECC] rounded-2xl hover:shadow-md transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-[#008ECC] text-white text-xs text-center px-2 py-1 rounded-bl-2xl rounded-tr-2xl leading-tight z-10">
+                        <div>56%</div><div>OFF</div>
+                    </div>
+                    <div class="p-3 pt-6 flex items-center justify-center bg-[#F5F5F5] rounded-t-2xl">
+                        <img src="images/m33.png" alt="Galaxy M33" class="w-full max-h-36 object-contain">
+                    </div>
+                    <div class="bg-white p-3 rounded-b-2xl">
+                        <h3 class="text-sm font-medium text-gray-700 truncate">Galaxy M33</h3>
+                        <p class="font-bold text-gray-900 mt-1">₹16,999</p>
+                        <span class="text-green-600 text-xs">Save ₹6,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-[#F5F5F5] border border-[#EDEDED] hover:border-[#008ECC] rounded-2xl hover:shadow-md transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-[#008ECC] text-white text-xs text-center px-2 py-1 rounded-bl-2xl rounded-tr-2xl leading-tight z-10">
+                        <div>56%</div><div>OFF</div>
+                    </div>
+                    <div class="p-3 pt-6 flex items-center justify-center bg-[#F5F5F5] rounded-t-2xl">
+                        <img src="images/image m13.png" alt="Galaxy M53" class="w-full max-h-36 object-contain">
+                    </div>
+                    <div class="bg-white p-3 rounded-b-2xl">
+                        <h3 class="text-sm font-medium text-gray-700 truncate">Galaxy M53</h3>
+                        <p class="font-bold text-gray-900 mt-1">₹31,999</p>
+                        <span class="text-green-600 text-xs">Save ₹4,000</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-[#F5F5F5] border border-[#EDEDED] hover:border-[#008ECC] rounded-2xl hover:shadow-md transition-all relative group">
+                    <div class="absolute top-0 right-0 bg-[#008ECC] text-white text-xs text-center px-2 py-1 rounded-bl-2xl rounded-tr-2xl leading-tight z-10">
+                        <div>56%</div><div>OFF</div>
+                    </div>
+                    <div class="p-3 pt-6 flex items-center justify-center bg-[#F5F5F5] rounded-t-2xl">
+                        <img src="images/m33.png" alt="Galaxy S22" class="w-full max-h-36 object-contain">
+                    </div>
+                    <div class="bg-white p-3 rounded-b-2xl">
+                        <h3 class="text-sm font-medium text-gray-700 truncate">Galaxy S22</h3>
+                        <p class="font-bold text-gray-900 mt-1">₹67,999</p>
+                        <span class="text-green-600 text-xs">Save ₹15,000</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ── Top Categories ── -->
+        <section class="mt-12">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="font-semibold text-base sm:text-lg">
+                    Shop From Top <span class="text-[#028FCD]">Categories</span>
+                </h2>
+                <a href="#" class="text-[#028FCD] text-sm hover:underline">View All</a>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-4 text-center">
+                <!-- Category items -->
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/mob.png" alt="Mobile" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Mobile</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/cos.png" alt="Cosmetics" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Cosmetics</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/Ellipse 41.png" alt="Electronics" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Electronics</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/fur.png" alt="Furniture" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Furniture</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/wat.png" alt="Watches" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Watches</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/image 6.png" alt="Decor" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Decor</p>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5F5F5] flex items-center justify-center group-hover:bg-[#E0F4FD] transition-colors">
+                        <img src="images/image 7.png" alt="Accessories" class="h-[55%] object-contain">
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700">Accessories</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Top Electronics Brands ── -->
+        <section class="mt-12 mb-12">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="font-semibold text-base sm:text-lg">
+                    Top <span class="text-[#028FCD]">Electronics Brands</span>
+                </h2>
+                <a href="#" class="text-[#028FCD] text-sm hover:underline">View All</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Brand Card -->
+                <div class="bg-[#313131] rounded-xl p-5 text-white relative h-48 sm:h-52 overflow-hidden hover:shadow-lg transition-shadow">
+                    <span class="inline-block bg-[#494949] text-xs px-3 py-1 rounded-lg mb-2">IPHONE</span>
+                    <img src="images/image 9.png" alt="iPhone" class="absolute top-3 right-4 h-20 sm:h-24 object-contain">
+                    <img src="images/Group 48.png" alt="Brand logo" class="mt-4 h-8 object-contain">
+                    <p class="mt-3 font-bold text-yellow-300">UP TO 80% OFF</p>
+                </div>
+                <div class="bg-[#313131] rounded-xl p-5 text-white relative h-48 sm:h-52 overflow-hidden hover:shadow-lg transition-shadow">
+                    <span class="inline-block bg-[#494949] text-xs px-3 py-1 rounded-lg mb-2">SAMSUNG</span>
+                    <img src="images/image 9.png" alt="Samsung" class="absolute top-3 right-4 h-20 sm:h-24 object-contain">
+                    <img src="images/Group 48.png" alt="Brand logo" class="mt-4 h-8 object-contain">
+                    <p class="mt-3 font-bold text-yellow-300">UP TO 80% OFF</p>
+                </div>
+                <div class="bg-[#313131] rounded-xl p-5 text-white relative h-48 sm:h-52 overflow-hidden hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
+                    <span class="inline-block bg-[#494949] text-xs px-3 py-1 rounded-lg mb-2">ONEPLUS</span>
+                    <img src="images/image 9.png" alt="OnePlus" class="absolute top-3 right-4 h-20 sm:h-24 object-contain">
+                    <img src="images/Group 48.png" alt="Brand logo" class="mt-4 h-8 object-contain">
+                    <p class="mt-3 font-bold text-yellow-300">UP TO 80% OFF</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Daily Essentials ── -->
+        <section class="bg-white py-6 -mx-4 sm:-mx-6 px-4 sm:px-6 rounded-xl mb-10">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="font-semibold text-base sm:text-lg text-[#028FCD]">Daily Essentials</h2>
+                <a href="#" class="text-[#028FCD] text-sm hover:underline">View All</a>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 text-center">
+
+                <!-- Essential Item Template -->
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/essential.png" alt="Essential" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Essential</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/veg.png" alt="Vegetables" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Vegetables</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/fruite.png" alt="Fruits" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Fruits</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/stro.png" alt="Strawberry" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Strawberry</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/mango.png" alt="Mango" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Mango</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#F5F5F5] rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                        <img src="images/cheery.png" alt="Cherry" class="w-full p-2 object-contain">
+                    </div>
+                    <p class="text-xs text-[#838383] font-bold mt-1">Cherry</p>
+                    <span class="text-xs sm:text-sm font-bold">UP TO 50% OFF</span>
+                </div>
+
+            </div>
+        </section>
+
+    </div><!-- /content wrapper -->
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="relative overflow-hidden bg-sky-600 text-white">
+        <!-- Decorative circles -->
+        <div class="absolute right-0 top-0 w-64 h-64 rounded-full bg-sky-500 opacity-40 translate-x-20 -translate-y-20 pointer-events-none"></div>
+        <div class="absolute left-0 bottom-0 w-48 h-48 rounded-full bg-sky-500 opacity-20 -translate-x-16 translate-y-16 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 relative z-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
+
+                <!-- Brand + Contact + App Download -->
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">MegaMart</h2>
+                    <h3 class="font-bold text-lg mb-3">Contact Us</h3>
+                    <ul class="space-y-3 text-sky-100">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl mt-0.5"></i>
+                            <div>
+                                <p class="font-medium">WhatsApp</p>
+                                <p class="text-sm">+1 202-918-2132</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-phone text-xl mt-0.5"></i>
+                            <div>
+                                <p class="font-medium">Call Us</p>
+                                <p class="text-sm">+1 202-918-2132</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-6">
+                        <p class="font-semibold mb-3">Download App</p>
+                        <div class="flex flex-wrap gap-3">
+                            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" class="h-9" alt="App Store">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" class="h-9" alt="Google Play">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h3 class="font-semibold mb-4">
+                        <span class="border-b-2 border-white pb-1">Most Popular Categories</span>
+                    </h3>
+                    <ul class="space-y-1.5 text-sm text-sky-100 ps-5">
+                        <li class="list-disc">Staples</li>
+                        <li class="list-disc">Beverages</li>
+                        <li class="list-disc">Personal Care</li>
+                        <li class="list-disc">Home Care</li>
+                        <li class="list-disc">Baby Care</li>
+                        <li class="list-disc">Vegetables & Fruits</li>
+                        <li class="list-disc">Snacks & Foods</li>
+                        <li class="list-disc">Dairy & Bakery</li>
+                    </ul>
+                </div>
+
+                <!-- Customer Services -->
+                <div>
+                    <h3 class="font-semibold mb-4">
+                        <span class="border-b-2 border-white pb-1">Customer Services</span>
+                    </h3>
+                    <ul class="space-y-1.5 text-sm text-sky-100 ps-5">
+                        <li class="list-disc">About Us</li>
+                        <li class="list-disc">Terms & Conditions</li>
+                        <li class="list-disc">FAQ</li>
+                        <li class="list-disc">E-waste Policy</li>
+                        <li class="list-disc">Cancellation & Return Policy</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter (bonus) -->
+                <div>
+                    <h3 class="font-semibold mb-4">
+                        <span class="border-b-2 border-white pb-1">Newsletter</span>
+                    </h3>
+                    <p class="text-sm text-sky-100 mb-3">Get latest deals directly in your inbox.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 rounded-lg text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-white min-w-0">
+                        <button class="bg-white text-sky-600 font-semibold px-3 py-2 rounded-lg text-sm hover:bg-sky-50 transition-colors flex-shrink-0">Go</button>
+                    </div>
+                    <div class="flex gap-4 mt-5 text-sky-100">
+                        <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-sky-400 mt-10 pt-5 text-center text-sky-100 text-sm">
+                © 2025 MegaMart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</main>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper(".mySwiper", {
+        loop: true,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+</script>
+</body>
+</html>
